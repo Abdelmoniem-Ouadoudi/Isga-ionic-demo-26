@@ -1,0 +1,7 @@
+{
+  "name": "demionicwithdwmfta",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
