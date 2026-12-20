@@ -1,24 +1,28 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-buttons slot="start"><ion-menu-button /><ion-back-button defaultHref="/home" /></ion-buttons>
-    <ion-title>UI Components</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Ouvrir le menu" />
+      <ion-back-button defaultHref="/home" text="Retour" />
+    </ion-buttons>
+    <ion-title>Composants UI</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div class="wrapper">
-    <ion-searchbar placeholder="Search" />
+  <div class="wrapper page">
+    <app-header title="Composants UI" lead="Un tour des briques de base d’Ionic." />
+    <ion-searchbar placeholder="Rechercher" />
 
     <ion-segment [(ngModel)]="segment">
-      <ion-segment-button value="one"><ion-label>One</ion-label></ion-segment-button>
-      <ion-segment-button value="two"><ion-label>Two</ion-label></ion-segment-button>
-      <ion-segment-button value="three"><ion-label>Three</ion-label></ion-segment-button>
+      <ion-segment-button value="un"><ion-label>Un</ion-label></ion-segment-button>
+      <ion-segment-button value="deux"><ion-label>Deux</ion-label></ion-segment-button>
+      <ion-segment-button value="trois"><ion-label>Trois</ion-label></ion-segment-button>
     </ion-segment>
 
     <ion-card>
-      <ion-card-header><ion-card-title>Card ({{ segment }})</ion-card-title></ion-card-header>
+      <ion-card-header><ion-card-title>Carte ({{ segment }})</ion-card-title></ion-card-header>
       <ion-card-content>
-        <ion-chip color="primary"><ion-icon name="star" /><ion-label>Chip</ion-label></ion-chip>
+        <ion-chip color="primary"><ion-icon name="star" /><ion-label>Puce</ion-label></ion-chip>
         <ion-badge color="success">Badge</ion-badge>
         <ion-spinner name="dots" color="primary" />
         <ion-progress-bar type="indeterminate" />
@@ -26,29 +30,28 @@
     </ion-card>
 
     <ion-list>
-      <ion-list-header><ion-label>Form</ion-label></ion-list-header>
-      <ion-item><ion-input label="Name" labelPlacement="floating" [(ngModel)]="name" /></ion-item>
-      <ion-item><ion-textarea label="Notes" labelPlacement="floating" [(ngModel)]="notes" /></ion-item>
+      <ion-item><ion-input label="Nom" labelPlacement="floating" [(ngModel)]="name" /></ion-item>
+      <ion-item><ion-textarea label="Remarques" labelPlacement="floating" [(ngModel)]="notes" /></ion-item>
       <ion-item>
-        <ion-select label="Fruit" [(ngModel)]="fruit">
-          <ion-select-option value="apple">Apple</ion-select-option>
-          <ion-select-option value="banana">Banana</ion-select-option>
+        <ion-select label="Fruit" [(ngModel)]="fruit" cancelText="Annuler" okText="Valider">
+          <ion-select-option value="apple">Pomme</ion-select-option>
+          <ion-select-option value="banana">Banane</ion-select-option>
         </ion-select>
       </ion-item>
-      <ion-item><ion-toggle [(ngModel)]="toggle">Toggle</ion-toggle></ion-item>
-      <ion-item><ion-checkbox [(ngModel)]="checked">Checkbox</ion-checkbox></ion-item>
-      <ion-item><ion-range label="Range" [(ngModel)]="range" /></ion-item>
+      <ion-item><ion-toggle [(ngModel)]="toggle">Interrupteur</ion-toggle></ion-item>
+      <ion-item><ion-checkbox [(ngModel)]="checked">Case à cocher</ion-checkbox></ion-item>
+      <ion-item><ion-range label="Curseur" [(ngModel)]="range" /></ion-item>
       <ion-radio-group [(ngModel)]="radio">
         <ion-item><ion-radio value="a">Option A</ion-radio></ion-item>
         <ion-item><ion-radio value="b">Option B</ion-radio></ion-item>
       </ion-radio-group>
     </ion-list>
 
-    <ion-datetime presentation="date" />
+    <ion-datetime presentation="date" locale="fr-FR" [firstDayOfWeek]="1" />
 
     <div class="buttons">
-      <ion-button>Solid</ion-button>
-      <ion-button fill="outline">Outline</ion-button>
+      <ion-button>Plein</ion-button>
+      <ion-button fill="outline">Contour</ion-button>
     </div>
   </div>
 </ion-content>

@@ -12,17 +12,17 @@ describe('CalculsPage', () => {
   });
 
   it('should compute', () => {
-    page.op1 = 6;
+    page.op1 = '6';
     page.op2 = 3;
-    page.add();
+    page.calculate('+');
     expect(page.rslt).toBe(9);
-    page.div();
+    page.calculate('/');
     expect(page.rslt).toBe(2);
   });
 
   it('should guard division by zero', () => {
     page.op2 = 0;
-    page.div();
-    expect(page.rslt).toBe('Division by zero');
+    page.calculate('/');
+    expect(page.rslt).toBe('Division par zéro impossible');
   });
 });
